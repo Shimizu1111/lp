@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI導入支援サービス | 中小企業向け</title>
+    <meta
+      name="description"
+      content="中小企業向けのAI導入支援サービス。何を任せられるか、どう業務が楽になるかをわかりやすくご案内します。"
+    />
+    <style>
+      :root {
+        --bg: #f5f1e8;
+        --bg-soft: #fbf8f2;
+        --surface: rgba(255, 255, 255, 0.78);
+        --surface-strong: #ffffff;
+        --line: rgba(31, 41, 55, 0.12);
+        --text: #18222f;
+        --muted: #566272;
+        --accent: #0f766e;
+        --accent-deep: #115e59;
+        --accent-soft: #d9f2ef;
+        --shadow: 0 24px 60px rgba(24, 34, 47, 0.08);
+        --radius-xl: 28px;
+        --radius-lg: 20px;
+        --radius-md: 14px;
+        --container: 1120px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(15, 118, 110, 0.16), transparent 32%),
+          radial-gradient(circle at right 20%, rgba(180, 146, 92, 0.14), transparent 28%),
+          linear-gradient(180deg, #f8f4ed 0%, #f3efe7 52%, #f9f7f3 100%);
+        line-height: 1.7;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        width: min(calc(100% - 40px), var(--container));
+        margin: 0 auto;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(18px);
+        background: rgba(248, 244, 237, 0.72);
+        border-bottom: 1px solid rgba(24, 34, 47, 0.06);
+      }
+
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+        gap: 20px;
+      }
+
+      .brand {
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .nav {
+        display: flex;
+        gap: 18px;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      .nav a:hover,
+      .nav a:focus-visible {
+        color: var(--accent-deep);
+      }
+
+      .hero {
+        padding: 64px 0 40px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 0.9fr;
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .panel {
+        background: var(--surface);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: var(--shadow);
+        border-radius: var(--radius-xl);
+      }
+
+      .hero-copy {
+        padding: 48px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(15, 118, 110, 0.09);
+        color: var(--accent-deep);
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        line-height: 1.2;
+      }
+
+      h1 {
+        margin-top: 20px;
+        font-size: clamp(2.2rem, 5vw, 4.3rem);
+        letter-spacing: -0.03em;
+      }
+
+      .lead {
+        margin-top: 20px;
+        max-width: 40rem;
+        font-size: 1.08rem;
+        color: var(--muted);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 30px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        padding: 0 24px;
+        border-radius: 999px;
+        font-weight: 700;
+        transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      }
+
+      .button:hover,
+      .button:focus-visible {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        background: linear-gradient(135deg, var(--accent) 0%, #135a56 100%);
+        color: #fff;
+        box-shadow: 0 16px 36px rgba(15, 118, 110, 0.26);
+      }
+
+      .button-secondary {
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid var(--line);
+        color: var(--text);
+      }
+
+      .hero-points {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 30px;
+      }
+
+      .point {
+        padding: 16px;
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.58);
+        border: 1px solid rgba(24, 34, 47, 0.08);
+      }
+
+      .point strong {
+        display: block;
+        font-size: 1.05rem;
+      }
+
+      .hero-side {
+        padding: 24px;
+        display: grid;
+        gap: 16px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 252, 251, 0.92)),
+          var(--surface);
+      }
+
+      .snapshot {
+        padding: 22px;
+        border-radius: var(--radius-lg);
+        background: linear-gradient(180deg, #fdfefe 0%, #eef7f6 100%);
+        border: 1px solid rgba(15, 118, 110, 0.1);
+      }
+
+      .snapshot h2 {
+        font-size: 1.2rem;
+        margin-bottom: 14px;
+      }
+
+      .metric {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(24, 34, 47, 0.08);
+      }
+
+      .metric:last-child {
+        border-bottom: none;
+      }
+
+      .metric strong {
+        font-size: 1.7rem;
+        color: var(--accent-deep);
+      }
+
+      .flow-box {
+        padding: 22px;
+        border-radius: var(--radius-lg);
+        background: #18222f;
+        color: #eef5f5;
+      }
+
+      .flow-box ol {
+        margin: 14px 0 0;
+        padding-left: 20px;
+      }
+
+      section {
+        padding: 34px 0;
+      }
+
+      .section-head {
+        margin-bottom: 22px;
+      }
+
+      .section-head p {
+        max-width: 44rem;
+        color: var(--muted);
+        margin: 12px 0 0;
+      }
+
+      .cards-3,
+      .cards-2,
+      .cards-4 {
+        display: grid;
+        gap: 18px;
+      }
+
+      .cards-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .cards-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cards-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .card {
+        padding: 26px;
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(24, 34, 47, 0.08);
+        box-shadow: 0 10px 30px rgba(24, 34, 47, 0.05);
+      }
+
+      .card h3 {
+        margin-bottom: 12px;
+        font-size: 1.2rem;
+      }
+
+      .service-list,
+      .worry-list,
+      .plan-list,
+      .contact-steps {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .service-list li,
+      .worry-list li,
+      .plan-list li,
+      .contact-steps li {
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(24, 34, 47, 0.08);
+      }
+
+      .service-list li:last-child,
+      .worry-list li:last-child,
+      .plan-list li:last-child,
+      .contact-steps li:last-child {
+        border-bottom: none;
+      }
+
+      .change-card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .change-card::after {
+        content: "";
+        position: absolute;
+        inset: auto -30px -30px auto;
+        width: 110px;
+        height: 110px;
+        border-radius: 999px;
+        background: rgba(15, 118, 110, 0.08);
+      }
+
+      .price-card.featured {
+        background: linear-gradient(180deg, #ffffff 0%, #f3fbf9 100%);
+        border-color: rgba(15, 118, 110, 0.22);
+      }
+
+      .price {
+        margin: 12px 0;
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--accent-deep);
+      }
+
+      .price small {
+        font-size: 0.95rem;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .contact {
+        padding: 36px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 24px;
+        align-items: center;
+        background:
+          linear-gradient(135deg, rgba(15, 118, 110, 0.9), rgba(24, 34, 47, 0.96)),
+          #18222f;
+        color: #fff;
+      }
+
+      .contact p {
+        color: rgba(255, 255, 255, 0.82);
+      }
+
+      .contact-card {
+        padding: 24px;
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      .contact-card strong {
+        display: block;
+        font-size: 1.15rem;
+        margin-bottom: 8px;
+      }
+
+      .site-footer {
+        padding: 32px 0 50px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        animation: revealUp 0.7s ease forwards;
+      }
+
+      .delay-1 { animation-delay: 0.08s; }
+      .delay-2 { animation-delay: 0.16s; }
+      .delay-3 { animation-delay: 0.24s; }
+      .delay-4 { animation-delay: 0.32s; }
+
+      @keyframes revealUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 960px) {
+        .hero-grid,
+        .cards-3,
+        .cards-4,
+        .cards-2,
+        .contact {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-copy {
+          padding: 34px 26px;
+        }
+
+        .hero-points {
+          grid-template-columns: 1fr;
+        }
+
+        .nav {
+          display: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          width: min(calc(100% - 28px), var(--container));
+        }
+
+        .hero {
+          padding-top: 36px;
+        }
+
+        .hero-copy,
+        .hero-side,
+        .card,
+        .contact {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+
+        h1 {
+          font-size: 2.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">AI導入支援サービス</a>
+        <nav class="nav" aria-label="主要メニュー">
+          <a href="#service">サービス内容</a>
+          <a href="#change">導入後の変化</a>
+          <a href="#pricing">料金</a>
+          <a href="#contact">お問い合わせ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="panel hero-copy reveal">
+            <span class="eyebrow">中小企業の社長向け AI導入支援</span>
+            <h1>AIを、<br />現場で本当に使える仕組みに変える。</h1>
+            <p class="lead">
+              何から始めればいいかわからない段階でも大丈夫です。業務の整理からAIの選定、社内への定着まで伴走し、
+              「忙しい社長が判断しやすく、社員がすぐ使える」導入を進めます。
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#contact">無料相談を申し込む</a>
+              <a class="button button-secondary" href="#pricing">料金を見る</a>
+            </div>
+            <div class="hero-points">
+              <div class="point">
+                <strong>何をしてくれる？</strong>
+                業務整理、AI活用案の設計、導入支援、社内説明まで一括対応
+              </div>
+              <div class="point">
+                <strong>どう楽になる？</strong>
+                見積書、議事録、問い合わせ対応などの手間を削減
+              </div>
+              <div class="point">
+                <strong>どんな会社向け？</strong>
+                人手不足でも業務改善を進めたい中小企業
+              </div>
+            </div>
+          </div>
+
+          <aside class="panel hero-side reveal delay-1">
+            <div class="snapshot">
+              <h2>社長が最初に知りたいこと</h2>
+              <div class="metric">
+                <span>何を任せられるか</span>
+                <strong>明確</strong>
+              </div>
+              <div class="metric">
+                <span>現場の負担が減るか</span>
+                <strong>実感</strong>
+              </div>
+              <div class="metric">
+                <span>投資に見合うか</span>
+                <strong>判断可</strong>
+              </div>
+            </div>
+
+            <div class="flow-box">
+              <strong>導入の基本フロー</strong>
+              <ol>
+                <li>今の業務を整理して、AIで効く箇所を見つける</li>
+                <li>すぐ始められる小さな導入から試す</li>
+                <li>成果が出た業務から社内に広げる</li>
+              </ol>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="service">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>サービス説明</h2>
+            <p>
+              単にAIツールを紹介するだけではありません。御社の業務に合わせて、どこにAIを入れると効果が出るかを整理し、
+              実際に使える形まで整えるのがこのサービスです。
+            </p>
+          </div>
+
+          <div class="cards-3">
+            <article class="card reveal delay-1">
+              <h3>1. 業務の棚卸し</h3>
+              <ul class="service-list">
+                <li>日々の業務を見える化し、ムダや重複を整理します</li>
+                <li>AIで自動化しやすい仕事と、人が判断すべき仕事を分けます</li>
+              </ul>
+            </article>
+
+            <article class="card reveal delay-2">
+              <h3>2. AI導入の設計</h3>
+              <ul class="service-list">
+                <li>文書作成、議事録、営業資料、問い合わせ対応などの活用案を設計します</li>
+                <li>現場に無理のない導入順序を決めます</li>
+              </ul>
+            </article>
+
+            <article class="card reveal delay-3">
+              <h3>3. 定着まで伴走</h3>
+              <ul class="service-list">
+                <li>初期設定、使い方の整備、社員向け説明まで支援します</li>
+                <li>導入後も改善点を見ながら運用を安定させます</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="change">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>導入するとどう変わるか</h2>
+            <p>
+              「AIを入れた」ではなく、「社長と現場が楽になった」と実感できる変化を目指します。
+            </p>
+          </div>
+
+          <div class="cards-4">
+            <article class="card change-card reveal delay-1">
+              <h3>社長の判断が早くなる</h3>
+              <p>情報整理やたたき台作成をAIが支えるので、考えるべき判断に集中できます。</p>
+            </article>
+            <article class="card change-card reveal delay-2">
+              <h3>社員の作業時間が減る</h3>
+              <p>定型文書や議事録、報告文の作成負担が軽くなり、本来業務に時間を使えます。</p>
+            </article>
+            <article class="card change-card reveal delay-3">
+              <h3>属人化が減る</h3>
+              <p>担当者ごとのやり方を整理し、誰でも一定品質で進めやすい状態に近づけます。</p>
+            </article>
+            <article class="card change-card reveal delay-4">
+              <h3>改善が続く</h3>
+              <p>一度入れて終わりではなく、成果が出た運用を基準に次の改善へつなげられます。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="cards-2">
+            <article class="card reveal">
+              <div class="section-head">
+                <h2>よくある悩み</h2>
+                <p>多くの中小企業の社長が、導入前に同じ不安を抱えています。</p>
+              </div>
+              <ul class="worry-list">
+                <li>AIに興味はあるが、何から始めればいいかわからない</li>
+                <li>忙しくて、ツール比較や検証に時間をかけられない</li>
+                <li>社員が使いこなせるか不安</li>
+                <li>費用に対してどれくらい効果があるのか見えない</li>
+                <li>情報漏えいや誤回答などのリスクが心配</li>
+              </ul>
+            </article>
+
+            <article class="card reveal delay-1">
+              <div class="section-head">
+                <h2>このサービスで解決すること</h2>
+                <p>難しい理論ではなく、経営と現場で使える実務に落とし込みます。</p>
+              </div>
+              <ul class="worry-list">
+                <li>最初の一歩を明確にし、優先順位をはっきりさせます</li>
+                <li>使うツールや活用範囲を絞り込み、ムダな投資を防ぎます</li>
+                <li>現場向けの使い方を整え、定着しやすくします</li>
+                <li>期待できる効果を整理し、経営判断しやすくします</li>
+                <li>注意点や運用ルールも含めて、安全に始められる形にします</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>料金</h2>
+            <p>
+              まずは小さく始めたい会社向けのプランから、継続的に伴走するプランまでご用意しています。
+            </p>
+          </div>
+
+          <div class="cards-3">
+            <article class="card price-card reveal delay-1">
+              <h3>初回相談</h3>
+              <p class="price">無料 <small>/ 60分</small></p>
+              <ul class="plan-list">
+                <li>課題のヒアリング</li>
+                <li>AI活用の方向性整理</li>
+                <li>導入優先度の簡易提案</li>
+              </ul>
+            </article>
+
+            <article class="card price-card featured reveal delay-2">
+              <h3>導入設計プラン</h3>
+              <p class="price">10万円〜 <small>/ 月</small></p>
+              <ul class="plan-list">
+                <li>業務整理と活用案の設計</li>
+                <li>おすすめツールの選定</li>
+                <li>社内向け運用ルールの整備</li>
+              </ul>
+            </article>
+
+            <article class="card price-card reveal delay-3">
+              <h3>伴走支援プラン</h3>
+              <p class="price">20万円〜 <small>/ 月</small></p>
+              <ul class="plan-list">
+                <li>導入後の改善支援</li>
+                <li>社員向けレクチャー</li>
+                <li>定着確認と追加提案</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <div class="panel contact reveal">
+            <div>
+              <div class="section-head">
+                <h2>お問い合わせにつながる流れ</h2>
+                <p>
+                  まずは「うちでも使えるのか」を確認するところからで十分です。無理な売り込みではなく、
+                  現状を整理しながら必要性を判断できます。
+                </p>
+              </div>
+              <a class="button button-primary" href="mailto:info@example.com">無料相談を予約する</a>
+            </div>
+
+            <div class="contact-card">
+              <strong>ご相談の流れ</strong>
+              <ol class="contact-steps">
+                <li>1. お問い合わせ</li>
+                <li>2. 現状の課題をヒアリング</li>
+                <li>3. できること・進め方をご提案</li>
+                <li>4. 小さく導入し、効果を確認</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>AI導入支援サービス | 中小企業の業務改善を、現場で使える形まで支援します。</p>
+      </div>
+    </footer>
+  </body>
+</html>
